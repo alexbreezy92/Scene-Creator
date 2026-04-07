@@ -1,0 +1,37 @@
+# Room Gradient Maker — Home Assistant Automation
+#
+# This automation receives RGB colors from the Lamp Gradient Generator
+# web page via a webhook and applies them to two lights.
+#
+# Setup:
+#   1. Copy this file into your HA config/automations/ directory
+#      OR paste the contents into an automation via the YAML editor
+#   2. Replace the webhook_id with your own secret value
+#   3. Replace the entity_id values with your actual light entities
+#   4. Reload automations (Developer Tools → YAML → Automations)
+#   5. In the web page, enter your HA URL and the same webhook_id
+
+alias: Room Gradient Maker
+description: "Receives left/right RGB colors from the Lamp Gradient Generator and sets two lights."
+triggers:
+  - trigger: webhook
+    allowed_methods:
+      - POST
+      - PUT
+    local_only: true
+    webhook_id: "your_webhook_id_here"
+conditions: []
+actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.your_left_lamp
+    data:
+      rgb_color: "{{ trigger.json.left_rgb }}"
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.your_right_lamp
+    data:
+      rgb_color: "{{ trigger.json.right_rgb }}"
+mode: single
