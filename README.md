@@ -2,6 +2,8 @@
 
 A browser-based tool that analyzes any image and outputs the ideal colors for a two-lamp gradient setup. Drop in a photo of your room, a sunset, album art — whatever vibe you're going for — and get the perfect left and right lamp colors. Optionally connects to **Home Assistant** to control your real lights automatically.
 
+![Screenshot](Screenshot.png)
+
 ## Usage
 
 1. Open `gradient-lamp.html` in any modern browser (Chrome, Edge, Firefox, Safari).
